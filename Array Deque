@@ -1,0 +1,332 @@
+ArrayDeque stands for Array Double-Ended Queue.
+
+It is a class in the Java Collections Framework that allows us to insert and remove elements from both ends of a collection.
+
+In simple words:
+- We can insert elements at the beginning.
+- We can insert elements at the end.
+- We can remove elements from the beginning.
+- We can remove elements from the end.
+This is why it is called a Double-Ended Queue (Deque).
+
+Example:
+
+Imagine a row of people:
+ARRAYDEQUE
+Front
+10
+
+20
+
+30
+
+Rear
+
+Insert / remove
+
+Insert / remove
+
+
+We can add or remove elements from either side.
+2. Why do we use ArrayDeque?
+Before understanding ArrayDeque, let's understand the problem.
+
+Suppose you want to implement a queue.
+
+A normal queue follows FIFO:
+
+FIFO = First In, First Out
+
+Example:
+Queue<Integer> q = new ArrayDeque<>();
+
+q.offer(10);
+q.offer(20);
+q.offer(30);
+
+System.out.println(q.poll());
+
+
+Output:
+10
+
+
+The first inserted element is removed first.
+
+But what if we want to insert and remove elements from both ends?
+
+A normal Queue interface doesn't provide all those operations.
+
+That's where the Deque interface and ArrayDeque implementation become useful.
+3. Relationship between Queue, Deque and ArrayDeque
+Understand this hierarchy:
+Collection
+
+Interface
+
+Queue
+
+Interface
+
+Deque
+
+Interface – extends Queue
+
+ArrayDeque
+
+Class – implements Deque
+
+
+Important:
+- Queue provides queue-related operations.
+- Deque extends Queue and adds operations at both ends.
+- ArrayDeque is a class that implements the Deque interface.
+This is why we write:
+Deque<Integer> dq = new ArrayDeque<>();
+
+
+Here:
+- Deque is the reference type.
+- ArrayDeque is the actual object.
+- dq is the reference variable.
+4. How does ArrayDeque work internally?
+This is one of the most important concepts.
+
+Despite its name, ArrayDeque does not use a linked list internally. It uses a resizable circular array.
+
+Let's understand what that means.
+A. Normal array
+Consider a normal array:
+int[] arr = {10, 20, 30, 40, 50};
+
+
+Memory representation:
+10
+
+0
+20
+
+1
+30
+
+2
+40
+
+3
+50
+
+4
+
+Array indexes
+In a normal array, the first index is 0 and the last index is 4.
+
+But ArrayDeque needs to insert and remove elements at both ends efficiently.
+
+If we used a normal shifting approach, inserting at the beginning would require moving existing elements.
+B. Circular array
+ArrayDeque solves this using a circular array.
+
+Imagine the array positions are arranged in a circle:
+
+
+
+
+
+
+
+
+wasilzafar.com
+
+
+The important idea:
+
+When the rear reaches the last array position, it can wrap around to the beginning if there is available space.
+
+Similarly, the front can move backward and wrap around to the last position.
+
+This avoids shifting all the elements whenever we insert or remove at either end.
+
+Important: The circular structure is a logical arrangement. The actual array is stored in continuous memory.
+C. Does ArrayDeque have a fixed size?
+No.
+
+ArrayDeque automatically grows when more space is required.
+
+For example:
+Deque<Integer> dq = new ArrayDeque<>();
+
+dq.add(10);
+dq.add(20);
+dq.add(30);
+dq.add(40);
+dq.add(50);
+
+
+You don't need to manually increase its capacity.
+
+It manages its internal array automatically.
+5. Important ArrayDeque methods
+Let's understand the methods with examples.
+Method	Purpose
+addFirst()	Insert at beginning
+addLast()	Insert at end
+offerFirst()	Insert at beginning
+offerLast()	Insert at end
+removeFirst()	Remove first element
+removeLast()	Remove last element
+pollFirst()	Remove first, return null if empty
+pollLast()	Remove last, return null if empty
+getFirst()	Read first element
+getLast()	Read last element
+peekFirst()	Read first, return null if empty
+peekLast()	Read last, return null if empty
+
+A. addFirst() and addLast()
+import java.util.ArrayDeque;
+import java.util.Deque;
+
+public class ArrayDequeCode {
+
+    public static void main(String[] args) {
+
+        Deque<Integer> dq = new ArrayDeque<>();
+
+        dq.addFirst(20);
+        dq.addFirst(10);
+
+        dq.addLast(30);
+        dq.addLast(40);
+
+        System.out.println(dq);
+    }
+}
+
+
+Output:
+[10, 20, 30, 40]
+
+
+Let's understand step by step:
+Operation	Deque
+addFirst(20)	[20]
+addFirst(10)	[10, 20]
+addLast(30)	[10, 20, 30]
+addLast(40)	[10, 20, 30, 40]
+
+Notice that we can insert elements from both ends.
+B. removeFirst() and removeLast()
+Deque<Integer> dq = new ArrayDeque<>();
+
+dq.add(10);
+dq.add(20);
+dq.add(30);
+dq.add(40);
+
+dq.removeFirst();
+
+dq.removeLast();
+
+System.out.println(dq);
+
+
+Output:
+[20, 30]
+
+
+Why?
+- removeFirst() removes 10.
+- removeLast() removes 40.
+C. pollFirst() and pollLast()
+These methods are similar to removeFirst and removeLast.
+
+The important difference is what happens when the deque is empty.
+Deque<Integer> dq = new ArrayDeque<>();
+
+System.out.println(dq.pollFirst());
+System.out.println(dq.pollLast());
+
+
+Output:
+null
+null
+
+
+But:
+dq.removeFirst();
+
+
+If the deque is empty, it throws NoSuchElementException.
+
+Remember this difference:
+- removeFirst() → exception if empty.
+- pollFirst() → returns null if empty.
+- getFirst() → exception if empty.
+- peekFirst() → returns null if empty.
+6. ArrayDeque can work as both Stack and Queue
+This is one of the biggest advantages of ArrayDeque.
+A. ArrayDeque as a Stack
+A Stack follows LIFO.
+
+LIFO = Last In, First Out
+
+Example:
+
+Imagine stacking books.
+Stack example
+Book 30
+
+Book 20
+
+Book 10
+
+Bottom of stack
+Book 30 is removed first.
+
+Java code:
+Deque<Integer> stack = new ArrayDeque<>();
+
+stack.push(10);
+stack.push(20);
+stack.push(30);
+
+System.out.println(stack);
+
+System.out.println(stack.pop());
+System.out.println(stack.peek());
+
+
+Output:
+[30, 20, 10]
+30
+20
+
+
+Here:
+- push() inserts at the beginning.
+- pop() removes from the beginning.
+- peek() reads the beginning.
+So ArrayDeque can behave like a Stack.
+B. ArrayDeque as a Queue
+A Queue follows FIFO.
+
+Java code:
+Deque<Integer> queue = new ArrayDeque<>();
+
+queue.offerLast(10);
+queue.offerLast(20);
+queue.offerLast(30);
+
+System.out.println(queue);
+
+System.out.println(queue.pollFirst());
+
+
+Output:
+[10, 20, 30]
+10
+
+
+Here:
+- offerLast() inserts at the rear.
+- pollFirst() removes from the front.
+Therefore, ArrayDeque can also behave like a Queue.
