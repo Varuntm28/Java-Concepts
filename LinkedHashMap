@@ -1,0 +1,385 @@
+LinkedHashMap is a class in Java's Collection Framework that stores data in key-value pairs, just like HashMap.
+
+The main difference is:
+- HashMap: Does not guarantee insertion order.
+- LinkedHashMap: Maintains the insertion order of elements by default.
+In simple words, LinkedHashMap remembers the order in which you inserted your data.
+Real-world example
+Imagine you are developing a student management application.
+
+You want to store:
+Student ID (Key)	Student Name (Value)
+101	Arun
+102	Bala
+103	Kumar
+104	Ravi
+
+You insert students in this order:
+1. Arun
+2. Bala
+3. Kumar
+4. Ravi
+When you retrieve the data, you want the same insertion order.
+
+This is where LinkedHashMap is useful.
+2. How to create a LinkedHashMap
+First, import LinkedHashMap.
+import java.util.LinkedHashMap;
+
+public class LinkedHashMapCode {
+
+    public static void main(String[] args) {
+
+        LinkedHashMap<Integer, String> students =
+                new LinkedHashMap<>();
+
+        students.put(101, "Arun");
+        students.put(102, "Bala");
+        students.put(103, "Kumar");
+        students.put(104, "Ravi");
+
+        System.out.println(students);
+    }
+}
+
+
+Output:
+{101=Arun, 102=Bala, 103=Kumar, 104=Ravi}
+
+
+Notice that the output follows the insertion order.
+Understand this declaration
+LinkedHashMap<Integer, String> students =
+        new LinkedHashMap<>();
+
+
+Let's divide it:
+Part	Meaning
+LinkedHashMap	Class name
+Integer	Data type of keys
+String	Data type of values
+students	Reference variable
+new LinkedHashMap<>()	Creates a LinkedHashMap object
+
+Why Integer and String?
+- Integer represents student IDs.
+- String represents student names.
+Remember: Java Generics accept reference types, not primitive types. So we use Integer, not int.
+
+3. How does LinkedHashMap work internally?
+This is the most important part.
+
+LinkedHashMap internally combines two concepts:
+1. Hashing (HashMap mechanism).
+2. Doubly linked list.
+Let's understand both.
+A. Hashing mechanism
+Like HashMap, LinkedHashMap uses hashing to find where key-value entries should be stored.
+
+For example:
+students.put(101, "Arun");
+students.put(102, "Bala");
+students.put(103, "Kumar");
+
+
+Each key is processed using its hash code to determine its bucket.
+
+This helps Java find entries efficiently.
+B. Doubly linked list mechanism
+LinkedHashMap additionally maintains links between entries to remember their order.
+
+Imagine you insert three students:
+students.put(101, "Arun");
+students.put(102, "Bala");
+students.put(103, "Kumar");
+
+
+Conceptually, their insertion order is maintained like this:
+Linked order of entries
+101
+
+Arun
+
+102
+
+Bala
+
+103
+
+Kumar
+
+
+Each entry is linked to the previous and next entry.
+
+Each entry maintains:
+- Key.
+- Value.
+- Hashing information.
+- Reference to the previous entry.
+- Reference to the next entry.
+Why do we need these references?
+
+Because they allow LinkedHashMap to remember the insertion order.
+
+Important: The linked list maintains iteration order; it is not what determines the hash bucket.
+
+4. Important methods of LinkedHashMap
+LinkedHashMap supports the same commonly used methods as HashMap.
+
+Let's understand them with examples.
+1. put()
+Used to insert key-value pairs.
+LinkedHashMap<Integer, String> students =
+        new LinkedHashMap<>();
+
+students.put(101, "Arun");
+students.put(102, "Bala");
+students.put(103, "Kumar");
+
+
+Output:
+{101=Arun, 102=Bala, 103=Kumar}
+
+
+2. get()
+Used to retrieve a value using its key.
+System.out.println(students.get(102));
+
+
+Output:
+Bala
+
+
+Why?
+
+Because key 102 is associated with value "Bala".
+3. remove()
+Used to remove an entry using its key.
+students.remove(102);
+
+System.out.println(students);
+
+
+Output:
+{101=Arun, 103=Kumar}
+
+
+4. containsKey()
+Checks whether a particular key exists.
+System.out.println(students.containsKey(101));
+
+
+Output:
+true
+
+
+5. containsValue()
+Checks whether a particular value exists.
+System.out.println(students.containsValue("Kumar"));
+
+
+Output:
+true
+
+
+6. keySet()
+Returns all keys.
+System.out.println(students.keySet());
+
+
+Output:
+[101, 103]
+
+
+7. values()
+Returns all values.
+System.out.println(students.values());
+
+
+Output:
+[Arun, Kumar]
+
+
+8. entrySet()
+Returns all key-value entries.
+System.out.println(students.entrySet());
+
+
+Output:
+[101=Arun, 103=Kumar]
+
+
+9. size()
+Returns the number of entries.
+System.out.println(students.size());
+
+
+Output:
+2
+
+
+10. isEmpty()
+Checks whether the map contains any entries.
+System.out.println(students.isEmpty());
+
+
+Output:
+false
+
+
+
+5. How to iterate through LinkedHashMap?
+We have three common approaches.
+Method 1: Using entrySet()
+for (Map.Entry<Integer, String> entry :
+        students.entrySet()) {
+
+    System.out.println(
+            entry.getKey() + " : " + entry.getValue()
+    );
+}
+
+
+Output:
+101 : Arun
+102 : Bala
+103 : Kumar
+
+
+Here:
+- entrySet() gives all key-value entries.
+- getKey() retrieves the key.
+- getValue() retrieves the value.
+Method 2: Using keySet()
+for (Integer key : students.keySet()) {
+
+    System.out.println(key);
+}
+
+
+Output:
+101
+102
+103
+
+
+Method 3: Using values()
+for (String value : students.values()) {
+
+    System.out.println(value);
+}
+
+
+Output:
+Arun
+Bala
+Kumar
+
+
+All three approaches preserve the insertion order.
+
+6. Important feature: Duplicate keys and duplicate values
+Let's understand this carefully.
+A. Duplicate keys are not allowed
+LinkedHashMap<Integer, String> students =
+        new LinkedHashMap<>();
+
+students.put(101, "Arun");
+students.put(102, "Bala");
+students.put(101, "Kumar");
+
+System.out.println(students);
+
+
+Output:
+{101=Kumar, 102=Bala}
+
+
+Why?
+
+Because key 101 already exists.
+
+When you insert the same key again, Java replaces its previous value.
+
+Important: Replacing the value does not move that entry to the end of the insertion order.
+B. Duplicate values are allowed
+students.put(101, "Arun");
+students.put(102, "Arun");
+students.put(103, "Bala");
+
+System.out.println(students);
+
+
+Output:
+{101=Arun, 102=Arun, 103=Bala}
+
+
+Both keys can have the same value.
+C. Null values and null keys
+LinkedHashMap allows:
+- One null key.
+- Multiple null values.
+Example:
+LinkedHashMap<Integer, String> map =
+        new LinkedHashMap<>();
+
+map.put(null, "Arun");
+map.put(101, null);
+map.put(102, null);
+
+System.out.println(map);
+
+
+Output:
+{null=Arun, 101=null, 102=null}
+
+
+
+7. Why do we use LinkedHashMap?
+Let's understand with a practical example.
+
+Imagine an e-commerce application.
+
+A customer adds products to their cart in this order:
+1. Mobile
+2. Laptop
+3. Headphones
+4. Keyboard
+You want to display the products in the same order in which the customer added them.
+
+We can use LinkedHashMap.
+import java.util.LinkedHashMap;
+
+public class ShoppingCart {
+
+    public static void main(String[] args) {
+
+        LinkedHashMap<Integer, String> cart =
+                new LinkedHashMap<>();
+
+        cart.put(1, "Mobile");
+        cart.put(2, "Laptop");
+        cart.put(3, "Headphones");
+        cart.put(4, "Keyboard");
+
+        for (String product : cart.values()) {
+
+            System.out.println(product);
+        }
+    }
+}
+
+
+Output:
+Mobile
+Laptop
+Headphones
+Keyboard
+
+
+Why LinkedHashMap here?
+
+Because:
+- Each product has a unique key.
+- We can retrieve products using their keys.
+- We can preserve the order in which products were added.
