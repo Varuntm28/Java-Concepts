@@ -1,0 +1,253 @@
+A Stack is a linear data structure that follows LIFO (Last In, First Out).
+
+LIFO means:
+
+The element inserted last will be removed first.
+
+Imagine a stack of books.
+
+
+
+
+
+
+
+
+
+
+Suppose you place books in this order:
+1. Java
+2. Python
+3. HTML
+4. CSS
+Now, if you want to remove a book, which one will you remove first?
+
+CSS, because it was placed last.
+
+This is exactly how Stack works.
+2. How does Stack work internally?
+Let's visualize the operations.
+Initially – Empty Stack
+Empty
+
+
+
+After push(10), push(20), push(30)
+30
+
+20
+
+10
+
+Bottom
+
+TOP → 30
+Last inserted element
+
+
+
+After pop()
+20
+
+10
+
+Bottom
+
+TOP → 20
+30 has been removed.
+
+
+
+The important point:
+- Insertion happens at the TOP.
+- Deletion happens at the TOP.
+- Access to the top element happens at the TOP.
+You cannot directly remove the bottom element using the normal Stack operations.
+3. Important Stack operations
+Java Stack provides these important methods:
+Method	Purpose
+push()	Adds an element
+pop()	Removes and returns the top element
+peek()	Returns the top element without removing it
+empty()	Checks whether Stack is empty
+search()	Searches for an element
+
+Let's understand each one.
+A. push() – Insert an element
+Stack<Integer> stack = new Stack<>();
+
+stack.push(10);
+stack.push(20);
+stack.push(30);
+
+
+Stack:
+TOP → 30
+      20
+      10
+
+
+Here, 30 is the most recently inserted element.
+B. pop() – Remove the top element
+int removed = stack.pop();
+
+System.out.println(removed);
+
+
+Output:
+30
+
+
+Now:
+TOP → 20
+      10
+
+
+Important: pop() both removes and returns the element.
+C. peek() – View the top element
+System.out.println(stack.peek());
+
+
+Output:
+20
+
+
+Does peek() remove 20?
+
+No.
+
+The Stack remains:
+TOP → 20
+      10
+
+
+Difference between pop() and peek():
+- pop() → Retrieves and removes.
+- peek() → Retrieves but does not remove.
+D. empty() – Check whether Stack is empty
+System.out.println(stack.empty());
+
+
+Output:
+false
+
+
+Because the Stack contains elements.
+E. search() – Search for an element
+System.out.println(stack.search(10));
+
+
+Output:
+2
+
+
+Why 2?
+
+Java Stack's search() method counts positions from the top, starting with 1.
+TOP → 30  (position 1)
+      20  (position 2)
+      10  (position 3)
+
+
+If the element doesn't exist, it returns -1.
+
+Note: search() is based on equals() and is not a binary search.
+
+4. How to implement Stack in Java?
+There are two important approaches.
+Approach 1: Using Stack class
+Java provides a built-in Stack class.
+import java.util.Stack;
+
+public class StackExample {
+
+    public static void main(String[] args) {
+
+        Stack<Integer> stack = new Stack<>();
+
+        stack.push(10);
+        stack.push(20);
+        stack.push(30);
+
+        System.out.println(stack);
+
+        System.out.println("Top: " + stack.peek());
+
+        System.out.println("Removed: " + stack.pop());
+
+        System.out.println("After removal: " + stack);
+    }
+}
+
+
+Output:
+[10, 20, 30]
+Top: 30
+Removed: 30
+After removal: [10, 20]
+
+
+Approach 2: Using ArrayDeque (Recommended)
+This is important for your Collections Framework learning.
+
+Java's Stack class is an older legacy class. For normal stack operations, Java recommends using Deque with ArrayDeque.
+import java.util.ArrayDeque;
+import java.util.Deque;
+
+public class StackExample {
+
+    public static void main(String[] args) {
+
+        Deque<Integer> stack = new ArrayDeque<>();
+
+        stack.push(10);
+        stack.push(20);
+        stack.push(30);
+
+        System.out.println(stack);
+
+        System.out.println(stack.peek());
+
+        System.out.println(stack.pop());
+    }
+}
+
+
+Output:
+[30, 20, 10]
+30
+30
+
+
+Why does the output order look different?
+
+Because ArrayDeque displays its elements from the front to the back, and push() inserts at the front.
+
+The first element is the TOP.
+
+Why prefer ArrayDeque over Stack?
+Stack	ArrayDeque
+Legacy class	Modern implementation
+Extends Vector	Implements Deque
+Synchronized methods	Not synchronized
+Uses push() and pop()	Also supports push() and pop()
+Usually less efficient	Generally preferred for stack operations
+
+Remember this relationship:
+Deque (Interface)
+
+Defines operations
+
+ArrayDeque (Class)
+
+Provides implementation
+
+
+We use:
+Deque<Integer> stack = new ArrayDeque<>();
+
+
+Here:
+- Deque defines the available operations.
+- ArrayDeque implements those operations.
+- stack is the reference variable.
