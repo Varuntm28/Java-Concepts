@@ -1,0 +1,212 @@
+What is a Queue?
+A Queue is a linear data structure that follows FIFO (First In, First Out) principle.
+
+FIFO means:
+- The element inserted first will be removed first.
+- The element inserted last will be removed last.
+Think about a queue at a bank.
+
+
+
+
+web.stanford.edu
+
+
+Suppose five customers arrive:
+1. Dinesh
+2. Kumar
+3. Bala
+4. Arun
+5. Ravi
+Dinesh arrives first, so he gets served first.
+
+Similarly, in Java Queue, the element inserted first is normally removed first.
+2. How does Queue work internally?
+Let's understand with an example.
+
+Suppose we insert three elements:
+Queue<Integer> queue = new LinkedList<>();
+
+queue.offer(10);
+queue.offer(20);
+queue.offer(30);
+
+
+The queue looks like this:
+Queue after insertion
+10
+Front
+20
+
+30
+Rear
+
+Removal happens here ←
+
+Insertion happens here →
+
+
+Now execute:
+queue.poll();
+
+
+What happens?
+- 10 gets removed.
+- 20 becomes the front element.
+- 30 remains at the rear.
+Queue after removing 10
+20
+Front
+30
+Rear
+
+
+This is the FIFO principle.
+3. Why do we use Queue?
+Imagine you are developing a software application.
+
+You have 100 tasks that need to be processed.
+
+If you process them in the order they arrive, Queue is useful.
+
+Some practical examples:
+Real-world application	Why Queue is used
+Printer management	First document submitted gets printed first
+Banking systems	Customers are served in arrival order
+Ticket booking	Requests can be processed in order
+Task scheduling	Tasks wait until processing is available
+Message processing	Messages can be handled in arrival order
+CPU scheduling	Certain scheduling algorithms use queues
+
+Main purpose: Queue helps manage multiple elements or tasks in an organized processing order.
+4. Queue in Java Collections Framework
+In Java, Queue is an interface.
+
+Its hierarchy looks like this:
+Collection
+Interface
+Queue
+Interface
+Deque
+Interface
+
+PriorityQueue
+Class
+
+LinkedList
+Class (also implements Deque)
+
+ArrayDeque
+Class (implements Deque)
+
+
+
+Important implementations:
+1. LinkedList
+2. PriorityQueue
+3. ArrayDeque
+We'll understand each one.
+5. Important Queue methods
+Java Queue provides two groups of methods for insertion, removal and retrieving elements.
+Operation	Throws exception	Returns special value
+Insert	add()	offer()
+Remove	remove()	poll()
+Retrieve front	element()	peek()
+
+Let's understand them.
+A. offer()
+Used to insert an element into the Queue.
+queue.offer(10);
+queue.offer(20);
+queue.offer(30);
+
+
+Output/order:
+10 20 30
+
+
+B. poll()
+Removes and returns the front element.
+System.out.println(queue.poll());
+
+
+Output:
+10
+
+
+The element 10 is removed from the Queue.
+
+Important: If Queue is empty, poll() returns null.
+C. peek()
+Returns the front element without removing it.
+System.out.println(queue.peek());
+
+
+Output:
+10
+
+
+The element remains inside the Queue.
+
+Important: If Queue is empty, peek() returns null.
+D. remove()
+Removes the front element.
+queue.remove();
+
+
+Difference:
+- remove() throws an exception if Queue is empty.
+- poll() returns null if Queue is empty.
+E. element()
+Returns the front element without removing it.
+queue.element();
+
+
+Difference:
+- element() throws an exception if Queue is empty.
+- peek() returns null if Queue is empty.
+6. Complete Java program using Queue
+Let's create a simple customer service application.
+package main.java.dec11;
+
+import java.util.LinkedList;
+import java.util.Queue;
+
+public class QueueCode {
+
+    public static void main(String[] args) {
+
+        Queue<String> customers = new LinkedList<>();
+
+        // Adding customers
+        customers.offer("Dinesh");
+        customers.offer("Kumar");
+        customers.offer("Bala");
+        customers.offer("Arun");
+
+        System.out.println("Customer Queue: " + customers);
+
+        // Checking first customer
+        System.out.println("Next Customer: " + customers.peek());
+
+        // Serving customers
+        System.out.println("Serving: " + customers.poll());
+
+        System.out.println("Updated Queue: " + customers);
+
+        // Checking first customer again
+        System.out.println("Next Customer: " + customers.peek());
+    }
+}
+
+
+Output:
+Customer Queue: [Dinesh, Kumar, Bala, Arun]
+
+Next Customer: Dinesh
+
+Serving: Dinesh
+
+Updated Queue: [Kumar, Bala, Arun]
+
+Next Customer: Kumar
