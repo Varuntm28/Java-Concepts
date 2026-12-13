@@ -1,0 +1,342 @@
+A HashMap is a class in Java that stores data in the form of Key-Value pairs.
+
+In simple words:
+- A Key is used to identify something.
+- A Value is the information associated with that key.
+For example, consider an employee management system.
+Employee ID (Key)	Employee Name (Value)
+101	Arun
+102	Bala
+103	Kumar
+104	Ravi
+
+Here:
+- 101 is the key.
+- Arun is the value.
+If you know the employee ID, you can directly retrieve the employee's name.
+
+This is one of the main reasons we use HashMap.
+
+Syntax:
+HashMap<KeyType, ValueType> map = new HashMap<>();
+
+
+Example:
+HashMap<Integer, String> employees = new HashMap<>();
+
+
+Here:
+- Integer represents the key type.
+- String represents the value type.
+- employees is the HashMap reference variable.
+- new HashMap<>() creates the HashMap object.
+Remember: HashMap stores objects, so we use Integer, not int, for keys.
+2. Why do we need HashMap?
+First, let's understand a problem.
+
+Imagine you have an employee list:
+int[] employeeIds = {101, 102, 103, 104};
+
+String[] employeeNames = {
+    "Arun", "Bala", "Kumar", "Ravi"
+};
+
+
+Suppose you want to find the employee whose ID is 103.
+
+You need to search through the array and match the ID with the corresponding index in the name array.
+
+As the data increases, searching becomes less convenient.
+
+Now consider HashMap:
+HashMap<Integer, String> employees = new HashMap<>();
+
+employees.put(101, "Arun");
+employees.put(102, "Bala");
+employees.put(103, "Kumar");
+employees.put(104, "Ravi");
+
+System.out.println(employees.get(103));
+
+
+Output:
+Kumar
+
+
+You can retrieve the value directly using its key.
+
+Main reason for using HashMap:
+
+To store key-value pairs and retrieve values efficiently using their keys.
+3. How does HashMap work internally?
+This is one of the most important concepts.
+
+Let's understand it step by step.
+
+Suppose we write:
+HashMap<Integer, String> employees = new HashMap<>();
+
+employees.put(101, "Arun");
+employees.put(102, "Bala");
+employees.put(103, "Kumar");
+
+
+What happens internally?
+
+Step 1: HashMap receives the key and value.
+
+For example:
+employees.put(101, "Arun");
+
+
+HashMap receives:
+- Key = 101
+- Value = Arun
+Step 2: Hashing happens.
+
+HashMap uses the key's hashCode() method to calculate a hash value.
+
+A hash value helps HashMap determine where the entry should be stored.
+
+Step 3: Bucket selection.
+
+HashMap uses the hash value to calculate an index in its internal array.
+
+That location is called a bucket.
+
+Step 4: Store the key-value pair.
+
+The entry is stored in the selected bucket.
+Simplified internal representation of HashMap
+
+Illustrative example – actual bucket indexes depend on the hash calculation and table capacity.
+Bucket 0
+Entry
+
+Key: 101
+
+Value: Arun
+
+
+Bucket 1
+Entry
+
+Key: 102
+
+Value: Bala
+
+
+Bucket 2
+Entry
+
+Key: 103
+
+Value: Kumar
+
+
+Bucket 3
+
+Empty
+
+
+The important point is:
+
+HashMap uses hashing to decide where to store key-value pairs.
+4. What is Hash Collision?
+Hash collision occurs when two different keys are assigned to the same bucket.
+
+For example, imagine:
+Key 101 → Bucket 2
+Key 105 → Bucket 2
+
+
+Both keys want to occupy the same bucket.
+
+What happens?
+
+Java HashMap handles this situation using a technique called collision handling.
+
+It stores multiple entries in the same bucket.
+- Normally, entries in a bucket are connected using a linked structure.
+- When the number of entries in a bucket becomes sufficiently large, HashMap can convert that bucket into a balanced Red-Black tree, subject to capacity conditions.
+You don't need to implement this yourself. HashMap handles it internally.
+5. Important Features of HashMap
+Feature	Explanation
+Key-Value pairs	Stores data as key and value
+Duplicate keys	Not allowed
+Duplicate values	Allowed
+Null key	One null key is allowed
+Null values	Multiple null values are allowed
+Ordering	Does not guarantee insertion order
+Synchronization	Not synchronized by default
+Performance	Average O(1) for get and put
+
+Important: What happens when duplicate keys are inserted?
+
+Example:
+HashMap<Integer, String> employees = new HashMap<>();
+
+employees.put(101, "Arun");
+employees.put(102, "Bala");
+employees.put(101, "Kumar");
+
+System.out.println(employees);
+
+
+Output:
+{101=Kumar, 102=Bala}
+
+
+Why?
+
+Because duplicate keys are not allowed.
+
+When you insert an existing key again, its old value gets replaced.
+
+Here:
+employees.put(101, "Kumar");
+
+
+The value associated with key 101 changes from Arun to Kumar.
+6. Important HashMap Methods
+Let's understand the methods with examples.
+A. put()
+Used to insert key-value pairs.
+HashMap<Integer, String> students = new HashMap<>();
+
+students.put(1, "Arun");
+students.put(2, "Bala");
+students.put(3, "Kumar");
+
+System.out.println(students);
+
+
+B. get()
+Used to retrieve a value using its key.
+System.out.println(students.get(2));
+
+
+Output:
+Bala
+
+
+C. remove()
+Used to remove an entry using its key.
+students.remove(2);
+
+
+Now key 2 and its value Bala are removed.
+D. containsKey()
+Checks whether a particular key exists.
+System.out.println(students.containsKey(1));
+
+
+Output:
+true
+
+
+E. containsValue()
+Checks whether a particular value exists.
+System.out.println(students.containsValue("Arun"));
+
+
+Output:
+true
+
+
+F. keySet()
+Returns all keys.
+System.out.println(students.keySet());
+
+
+Possible output:
+[1, 3]
+
+
+G. values()
+Returns all values.
+System.out.println(students.values());
+
+
+Possible output:
+[Arun, Kumar]
+
+
+H. size()
+Returns the number of key-value pairs.
+System.out.println(students.size());
+
+
+Output:
+2
+
+
+I. isEmpty()
+Checks whether the HashMap contains any entries.
+System.out.println(students.isEmpty());
+
+
+J. clear()
+Removes all entries.
+students.clear();
+
+
+7. How to iterate through HashMap?
+Suppose you want to print all employee IDs and employee names.
+
+There are different ways.
+
+Method 1: Using entrySet()
+import java.util.HashMap;
+import java.util.Map;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        HashMap<Integer, String> employees = new HashMap<>();
+
+        employees.put(101, "Arun");
+        employees.put(102, "Bala");
+        employees.put(103, "Kumar");
+
+        for (Map.Entry<Integer, String> entry : employees.entrySet()) {
+
+            System.out.println(
+                entry.getKey() + " : " + entry.getValue()
+            );
+        }
+    }
+}
+
+
+Possible output:
+101 : Arun
+102 : Bala
+103 : Kumar
+
+
+Understand these two methods:
+- getKey() returns the key.
+- getValue() returns the value.
+Method 2: Using keySet()
+for (Integer key : employees.keySet()) {
+
+    System.out.println(key + " : " + employees.get(key));
+}
+
+
+Here, we first retrieve all keys and then use each key to retrieve its corresponding value.
+
+Which method is better?
+
+For retrieving both keys and values during iteration, entrySet() is generally preferred.
+8. Where is HashMap used in real-world applications?
+HashMap is very useful in application development.
+
+Let's look at practical examples.
+
+
+1. Employee Management System
+
+Employee ID → Employee Details
