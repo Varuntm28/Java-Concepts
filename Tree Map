@@ -1,0 +1,343 @@
+TreeMap is a class in Java Collections Framework that stores data in key-value pairs and automatically sorts the entries based on their keys.
+
+In simple words:
+- It stores data as key-value pairs.
+- Keys must be unique.
+- Values can be duplicated.
+- Keys are automatically sorted in ascending order by default.
+- It does not maintain insertion order.
+- It does not allow null keys.
+- It allows null values.
+TreeMap belongs to the Map interface.
+TreeMap structure
+TreeMap
+
+Student ID → Student Name
+
+Key: 101
+
+Value: Arun
+
+
+Key: 102
+
+Value: Bala
+
+
+Key: 103
+
+Value: Kumar
+
+
+
+Entries are arranged according to their keys.
+2. Why do we need TreeMap?
+Let's understand using a practical example.
+
+Imagine you have a student management application.
+
+You insert students like this:
+101 - Arun
+105 - Bala
+103 - Kumar
+102 - Dinesh
+104 - Rahul
+
+
+Suppose you use HashMap:
+HashMap<Integer, String> students = new HashMap<>();
+
+students.put(101, "Arun");
+students.put(105, "Bala");
+students.put(103, "Kumar");
+students.put(102, "Dinesh");
+students.put(104, "Rahul");
+
+System.out.println(students);
+
+
+HashMap does not guarantee any particular iteration order.
+
+Now imagine you want the student records displayed in ascending order of student ID.
+
+You could manually sort the entries, but that requires additional work.
+
+Instead, use TreeMap.
+TreeMap<Integer, String> students = new TreeMap<>();
+
+students.put(101, "Arun");
+students.put(105, "Bala");
+students.put(103, "Kumar");
+students.put(102, "Dinesh");
+students.put(104, "Rahul");
+
+System.out.println(students);
+
+
+Output:
+{101=Arun, 102=Dinesh, 103=Kumar, 104=Rahul, 105=Bala}
+
+
+Important
+ TreeMap automatically sorts entries based on keys. You don't need to sort them manually.
+3. How does TreeMap work internally?
+This is one of the most important concepts.
+
+TreeMap internally uses a Red-Black Tree.
+
+A Red-Black Tree is a type of self-balancing Binary Search Tree (BST).
+
+First, understand a Binary Search Tree.
+
+A Binary Search Tree follows these rules:
+- Smaller values go to the left.
+- Larger values go to the right.
+For example, consider these keys:
+students.put(50, "Arun");
+students.put(30, "Bala");
+students.put(70, "Kumar");
+students.put(20, "Dinesh");
+students.put(40, "Rahul");
+students.put(60, "Vijay");
+students.put(80, "Sam");
+
+
+The conceptual tree structure is:
+Binary Search Tree
+Smaller keys go left; larger keys go right.
+But why Red-Black Tree?
+
+Imagine inserting numbers in already sorted order:
+10, 20, 30, 40, 50, 60
+
+
+A normal BST could become unbalanced, making searching slower.
+
+A Red-Black Tree automatically balances itself during insertions and deletions.
+
+This helps TreeMap maintain efficient operations.
+
+Time complexity:
+Operation	Time complexity
+put()	O(log n)
+get()	O(log n)
+remove()	O(log n)
+containsKey()	O(log n)
+Iteration	O(n)
+
+You don't need to implement the Red-Black Tree yourself. Java handles it internally.
+4. How to create a TreeMap?
+First, import TreeMap.
+import java.util.TreeMap;
+
+
+Example:
+import java.util.TreeMap;
+
+public class TreeMapCode {
+
+    public static void main(String[] args) {
+
+        TreeMap<Integer, String> students = new TreeMap<>();
+
+        students.put(101, "Arun");
+        students.put(103, "Bala");
+        students.put(102, "Kumar");
+
+        System.out.println(students);
+    }
+}
+
+
+Output:
+{101=Arun, 102=Kumar, 103=Bala}
+
+
+Let's understand this line:
+TreeMap<Integer, String> students = new TreeMap<>();
+
+
+- TreeMap – Class name.
+- Integer – Data type of keys.
+- String – Data type of values.
+- students – Reference variable.
+- new TreeMap<>() – Creates a TreeMap object.
+Why do we use Integer and String?
+
+Because our keys are student IDs (Integer), and values are student names (String).
+5. Important TreeMap methods
+Let's learn the commonly used methods with examples.
+A. put() – Add elements
+TreeMap<Integer, String> students = new TreeMap<>();
+
+students.put(103, "Kumar");
+students.put(101, "Arun");
+students.put(102, "Bala");
+
+System.out.println(students);
+
+
+Output:
+{101=Arun, 102=Bala, 103=Kumar}
+
+
+B. get() – Retrieve a value
+System.out.println(students.get(102));
+
+
+Output:
+Bala
+
+
+It retrieves the value associated with key 102.
+C. remove() – Remove an entry
+students.remove(102);
+
+System.out.println(students);
+
+
+Output:
+{101=Arun, 103=Kumar}
+
+
+D. containsKey() – Check whether a key exists
+System.out.println(students.containsKey(101));
+
+
+Output:
+true
+
+
+E. containsValue() – Check whether a value exists
+System.out.println(students.containsValue("Arun"));
+
+
+Output:
+true
+
+
+F. firstKey() – Get the smallest key
+System.out.println(students.firstKey());
+
+
+Output:
+101
+
+
+G. lastKey() – Get the largest key
+System.out.println(students.lastKey());
+
+
+Output:
+103
+
+
+H. higherKey() – Get the next higher key
+System.out.println(students.higherKey(101));
+
+
+Output:
+103
+
+
+This returns the smallest key strictly greater than 101.
+I. lowerKey() – Get the next lower key
+System.out.println(students.lowerKey(103));
+
+
+Output:
+101
+
+
+This returns the greatest key strictly smaller than 103.
+J. ceilingKey() – Get an equal or higher key
+System.out.println(students.ceilingKey(102));
+
+
+Output:
+102
+
+
+If 102 doesn't exist, it returns the next higher key.
+K. floorKey() – Get an equal or lower key
+System.out.println(students.floorKey(102));
+
+
+Output:
+102
+
+
+If 102 doesn't exist, it returns the next lower key.
+6. How to traverse a TreeMap?
+You can use an enhanced for loop with entrySet().
+for (Map.Entry<Integer, String> entry : students.entrySet()) {
+
+    System.out.println(
+        entry.getKey() + " : " + entry.getValue()
+    );
+}
+
+
+Don't forget:
+import java.util.Map;
+
+
+Output:
+101 : Arun
+102 : Bala
+103 : Kumar
+
+
+Why entrySet()?
+
+Because each entry contains two things:
+- Key
+- Value
+entry.getKey() retrieves the key.
+
+entry.getValue() retrieves the value.
+
+You can also traverse only keys:
+for (Integer key : students.keySet()) {
+
+    System.out.println(key);
+}
+
+
+And only values:
+for (String value : students.values()) {
+
+    System.out.println(value);
+}
+
+
+7. How to sort TreeMap in descending order?
+By default, TreeMap sorts keys in ascending order.
+
+But what if you want descending order?
+
+Use Comparator.reverseOrder().
+import java.util.TreeMap;
+import java.util.Comparator;
+
+public class TreeMapCode {
+
+    public static void main(String[] args) {
+
+        TreeMap<Integer, String> students =
+                new TreeMap<>(Comparator.reverseOrder());
+
+        students.put(101, "Arun");
+        students.put(103, "Bala");
+        students.put(102, "Kumar");
+
+        System.out.println(students);
+    }
+}
+
+
+Output:
+{103=Bala, 102=Kumar, 101=Arun}
+
+
+Notice that the keys are now arranged in descending order.
